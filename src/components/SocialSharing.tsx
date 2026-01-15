@@ -1,4 +1,5 @@
 import { JSX } from "react";
+import { FaFacebook, FaLinkedin, FaTwitter, FaWhatsapp } from "react-icons/fa";
 
 export default function SocialSharing(): JSX.Element {
   const share = (url: string) => window.open(url, "_blank");
@@ -12,7 +13,7 @@ export default function SocialSharing(): JSX.Element {
         }
         aria-label="Share on Twitter"
       >
-        <i className="fab fa-twitter" />
+        <FaTwitter />
       </button>
 
       <button
@@ -24,7 +25,7 @@ export default function SocialSharing(): JSX.Element {
         }
         aria-label="Share on Facebook"
       >
-        <i className="fab fa-facebook-f" />
+        <FaFacebook />
       </button>
 
       <button
@@ -34,7 +35,7 @@ export default function SocialSharing(): JSX.Element {
         }
         aria-label="Share on LinkedIn"
       >
-        <i className="fab fa-linkedin-in" />
+        <FaLinkedin />
       </button>
 
       <button
@@ -42,7 +43,7 @@ export default function SocialSharing(): JSX.Element {
         onClick={() => share("https://wa.me/?text=Check%20out%20AIleana")}
         aria-label="Share on WhatsApp"
       >
-        <i className="fab fa-whatsapp" />
+        <FaWhatsapp />
       </button>
     </section>
   );

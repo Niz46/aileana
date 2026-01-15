@@ -5,6 +5,7 @@ import { useWaitlist } from "../../hooks/useWaitlist";
 import { JSX, useCallback, useRef } from "react";
 import { FaRocket, FaUsers } from "react-icons/fa";
 import { FaBolt, FaListCheck } from "react-icons/fa6";
+import SocialSharing from "../SocialSharing";
 
 export default function Hero(): JSX.Element {
   const { count } = useWaitlist(12847);
@@ -76,6 +77,10 @@ export default function Hero(): JSX.Element {
 
           <div ref={waitlistRef} style={{ marginTop: 20 }}>
             <WaitlistForm />
+          </div>
+
+          <div aria-hidden>
+            <SocialSharing />
           </div>
         </div>
 

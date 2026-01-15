@@ -1,7 +1,8 @@
+// components/MockupCarousel.tsx
 import { JSX, useEffect, useRef } from "react";
 import { useCarousel } from "../../hooks/useCarousel";
+import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 
-// Reordered to match the Screenshot: Center (Chat) -> Right (Sales) -> Left (Dashboard)
 const SLIDES = [
   { id: "chat", label: "Chat Commerce" },
   { id: "sales", label: "Live Sales" },
@@ -24,7 +25,7 @@ export default function MockupCarousel(): JSX.Element {
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
-  // Keyboard navigation
+  // keyboard navigation
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") prev();
@@ -34,7 +35,7 @@ export default function MockupCarousel(): JSX.Element {
     return () => window.removeEventListener("keydown", onKey);
   }, [prev, next]);
 
-  // Swipe handling
+  // touch/swipe
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -43,19 +44,16 @@ export default function MockupCarousel(): JSX.Element {
       touchStartX.current = e.touches[0].clientX;
       touchEndX.current = null;
     };
-
     const onTouchMove = (e: TouchEvent) => {
       touchEndX.current = e.touches[0].clientX;
     };
-
     const onTouchEnd = () => {
       if (touchStartX.current === null || touchEndX.current === null) return;
       const delta = touchStartX.current - touchEndX.current;
-      const threshold = 50; // Increased slightly to prevent accidental swipes
+      const threshold = 50;
       if (delta > threshold) next();
       else if (delta < -threshold) prev();
 
-      // Reset
       touchStartX.current = null;
       touchEndX.current = null;
     };
@@ -71,11 +69,9 @@ export default function MockupCarousel(): JSX.Element {
     };
   }, [next, prev]);
 
-  // Calculate positions for 3D effect
   const n = SLIDES.length;
-  // In a 3-slide carousel:
-  // If index is 0: prev is 2 (Left), next is 1 (Right)
   const prevIndex = (index - 1 + n) % n;
+  const nextIndex = (index + 1) % n;
 
   return (
     <div
@@ -90,11 +86,11 @@ export default function MockupCarousel(): JSX.Element {
         aria-label="Mockup slides"
       >
         {SLIDES.map((s, i) => {
-          // Determine position class based on index
           let posClass = "active";
-          if (i !== index) {
-            posClass = i === prevIndex ? "left" : "right";
-          }
+          if (i === index) posClass = "active";
+          else if (i === prevIndex) posClass = "left";
+          else if (i === nextIndex) posClass = "right";
+          else posClass = "right"; // fallback for any extra slides
 
           return (
             <div
@@ -106,10 +102,8 @@ export default function MockupCarousel(): JSX.Element {
               <div className="mockup-phone" role="img" aria-label={s.label}>
                 <div className="mockup-notch" aria-hidden />
                 <div className="mockup-screen">
-                  {/* ==============================================
-                      SLIDE 1: CHAT COMMERCE (Center in Screenshot) 
-                     ============================================== */}
                   {s.id === "chat" && (
+                    // Chat Commerce (center)
                     <div
                       style={{
                         display: "flex",
@@ -118,7 +112,7 @@ export default function MockupCarousel(): JSX.Element {
                         padding: 16,
                       }}
                     >
-                      {/* Chat Header */}
+                      {/* header */}
                       <div
                         style={{
                           display: "flex",
@@ -171,6 +165,7 @@ export default function MockupCarousel(): JSX.Element {
                                 height: 6,
                                 borderRadius: "50%",
                                 background: "#4ade80",
+                                display: "inline-block",
                               }}
                             ></span>
                             Online
@@ -178,7 +173,7 @@ export default function MockupCarousel(): JSX.Element {
                         </div>
                       </div>
 
-                      {/* Chat Body */}
+                      {/* messages */}
                       <div
                         style={{
                           flex: 1,
@@ -187,7 +182,6 @@ export default function MockupCarousel(): JSX.Element {
                           gap: 16,
                         }}
                       >
-                        {/* Bot Message */}
                         <div
                           style={{ alignSelf: "flex-start", maxWidth: "85%" }}
                         >
@@ -205,11 +199,10 @@ export default function MockupCarousel(): JSX.Element {
                           </div>
                         </div>
 
-                        {/* User Message */}
                         <div style={{ alignSelf: "flex-end", maxWidth: "85%" }}>
                           <div
                             style={{
-                              background: "#4f46e5", // Indigo/Blue from screenshot
+                              background: "#4f46e5",
                               padding: "12px 16px",
                               borderRadius: "16px 16px 4px 16px",
                               color: "white",
@@ -221,7 +214,6 @@ export default function MockupCarousel(): JSX.Element {
                           </div>
                         </div>
 
-                        {/* System Message (Split Payment) */}
                         <div style={{ alignSelf: "flex-start", width: "100%" }}>
                           <div
                             style={{
@@ -277,6 +269,7 @@ export default function MockupCarousel(): JSX.Element {
                                   $149.00
                                 </span>
                               </div>
+
                               <div
                                 style={{
                                   width: "100%",
@@ -284,7 +277,8 @@ export default function MockupCarousel(): JSX.Element {
                                   background: "rgba(255,255,255,0.1)",
                                   margin: "8px 0",
                                 }}
-                              ></div>
+                              />
+
                               <div
                                 style={{
                                   display: "flex",
@@ -307,7 +301,7 @@ export default function MockupCarousel(): JSX.Element {
                                       background: "#ddd",
                                       border: "2px solid #1a1a1a",
                                     }}
-                                  ></div>
+                                  />
                                   <div
                                     style={{
                                       width: 20,
@@ -317,7 +311,7 @@ export default function MockupCarousel(): JSX.Element {
                                       border: "2px solid #1a1a1a",
                                       marginLeft: -8,
                                     }}
-                                  ></div>
+                                  />
                                   <div
                                     style={{
                                       width: 20,
@@ -327,7 +321,7 @@ export default function MockupCarousel(): JSX.Element {
                                       border: "2px solid #1a1a1a",
                                       marginLeft: -8,
                                     }}
-                                  ></div>
+                                  />
                                 </div>
                                 <span
                                   style={{
@@ -344,7 +338,7 @@ export default function MockupCarousel(): JSX.Element {
                         </div>
                       </div>
 
-                      {/* Chat Input */}
+                      {/* input */}
                       <div style={{ marginTop: 16, display: "flex", gap: 10 }}>
                         <div
                           style={{
@@ -380,20 +374,18 @@ export default function MockupCarousel(): JSX.Element {
                     </div>
                   )}
 
-                  {/* ==============================================
-                      SLIDE 2: LIVE SALES (Right in Screenshot) 
-                     ============================================== */}
                   {s.id === "sales" && (
+                    // Live Sales (right)
                     <div
                       style={{
-                        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                        background:
+                          "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
                         padding: 16,
                         height: "100%",
                         display: "flex",
                         flexDirection: "column",
                       }}
                     >
-                      {/* Live Badge */}
                       <div
                         style={{
                           display: "flex",
@@ -419,7 +411,7 @@ export default function MockupCarousel(): JSX.Element {
                               borderRadius: "50%",
                               background: "#ef4444",
                             }}
-                          ></div>
+                          />
                           <span
                             style={{
                               color: "white",
@@ -444,7 +436,6 @@ export default function MockupCarousel(): JSX.Element {
                         </div>
                       </div>
 
-                      {/* Product Image Placeholder */}
                       <div
                         style={{
                           flex: 1,
@@ -467,7 +458,6 @@ export default function MockupCarousel(): JSX.Element {
                           🎧
                         </span>
 
-                        {/* Floating Bubble */}
                         <div
                           style={{
                             position: "absolute",
@@ -519,7 +509,6 @@ export default function MockupCarousel(): JSX.Element {
                         </div>
                       </div>
 
-                      {/* CTA */}
                       <button
                         style={{
                           width: "100%",
@@ -539,10 +528,8 @@ export default function MockupCarousel(): JSX.Element {
                     </div>
                   )}
 
-                  {/* ==============================================
-                      SLIDE 3: DASHBOARD (Left in Screenshot) 
-                     ============================================== */}
                   {s.id === "dashboard" && (
+                    // Dashboard (left)
                     <div
                       style={{
                         padding: 20,
@@ -573,7 +560,6 @@ export default function MockupCarousel(): JSX.Element {
                         $12,847
                       </div>
 
-                      {/* Graph Placeholder */}
                       <div
                         style={{
                           height: 100,
@@ -597,7 +583,6 @@ export default function MockupCarousel(): JSX.Element {
                         ))}
                       </div>
 
-                      {/* Recent Activity List */}
                       <div style={{ flex: 1 }}>
                         <div
                           style={{
@@ -691,7 +676,7 @@ export default function MockupCarousel(): JSX.Element {
           aria-label="Previous mockup"
           type="button"
         >
-          ‹
+          <FaAngleLeft />
         </button>
 
         <div className="carousel-dots" role="tablist" aria-label="Select slide">
@@ -713,7 +698,7 @@ export default function MockupCarousel(): JSX.Element {
           aria-label="Next mockup"
           type="button"
         >
-          ›
+          <FaAngleRight />
         </button>
       </div>
     </div>
